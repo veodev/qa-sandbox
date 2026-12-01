@@ -1,0 +1,16 @@
+{
+  "detail": [
+    {
+      "type": "missing",
+      "loc": [
+        "body",
+        "name"
+      ],
+      "msg": "Field required",
+      "input": {
+        "email": "no_name_e569c03e@test.com",
+        "password": "test_password"
+      }
+    }
+  ]
+}
