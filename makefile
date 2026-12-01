@@ -141,12 +141,29 @@ run-frontend:
 migrate: .check-docker .migrate
 	@$(call print_success)
 
+# Full test (API + UI)
 test:
+	@$(call log_info,Running full test suite...,$(CYAN))
+	@$(call log_info,Running API tests...,$(CYAN))
 	@uv run pytest tests/api --alluredir=allure-results
+	@$(call log_info,Running UI tests...,$(CYAN))
+	@uv run pytest tests/ui --alluredir=allure-results
+	@$(call print_success)
+
+# Test API (Pytest)
+test-api:
+	@$(call log_info,Running API tests...,$(CYAN))
+	@uv run pytest tests/api --alluredir=allure-results -v
+	@$(call print_success)
+
+# Test API (Playwright)
+test-ui:
+	@$(call log_info,Running UI tests...,$(CYAN))
+	@uv run pytest tests/ui --alluredir=allure-results -v
+	@$(call print_success)
 
 # Generate & view Allure report
 report:
 	@echo "Generating Allure report..."
 	@uv run pytest tests/ --alluredir=allure-results
 	@allure serve allure-results || true
-

@@ -52,7 +52,8 @@ document.getElementById('register-form').addEventListener('submit', async (e) =>
 // Вход
 document.getElementById('login-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    localStorage.setItem('isLoggedIn', 'true');
+    // localStorage.setItem('isLoggedIn', 'true');
+    
     window.location.href = 'dashboard.html';
 });
 

@@ -41,6 +41,9 @@ jobs:
       - name: Install dependencies
         run: uv sync
 
+      - name: Install browsers
+        run: uv run playwright install --with-deps
+
       - name: Run migrations
         run: uv run --directory app/backend alembic upgrade head
 
@@ -50,8 +53,13 @@ jobs:
           uv run uvicorn main:app --host 0.0.0.0 --port 8000 &
           sleep 5
 
+      - name: Start frontend
+        run:  |
+          uv run --directory app/frontend python -m http.server 3000 &
+          sleep 2
+
       - name: Run tests
-        run: uv run pytest -v --alluredir=allure-results
+        run: uv run pytest tests/ --alluredir=allure-results --base-url http://localhost:3000
 
       - name: Load Allure test report history
         uses: actions/checkout@v4
